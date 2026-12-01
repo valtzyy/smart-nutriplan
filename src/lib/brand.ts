@@ -6,16 +6,14 @@ export const APP_TITLE = "Smart NutriPlan — Porsi Tepat, Hidup Sehat";
 export const DISCLAIMER = "Rekomendasi bersifat perkiraan, bukan pengganti saran ahli gizi atau dokter.";
 export const PESAN_GALAT = "Ada kendala, coba lagi sebentar.";
 
-/**
- * Kontak resmi untuk halaman Tentang Kami & Privasi.
- * ⚠️ MASIH DUMMY — ganti dengan WhatsApp/email tim yang benar-benar dipantau sebelum dibagikan ke publik.
- */
+/** Kontak resmi untuk halaman Tentang Kami, Privasi, dan chat Premium. */
 export const KONTAK = {
-  email: "halo@example.com",
-  whatsapp: "+62 800-0000-0000",
+  email: "smartnutriplan9@gmail.com",
+  whatsapp: "+62 857-1010-5151",
   /** Nomor dalam format wa.me (angka saja, tanpa +). Kosongkan bila belum ada. */
-  whatsappLink: "",
-  instagram: "@smartnutriplan.id",
+  whatsappLink: "6285710105151",
+  instagram: "@smartnutriplan_id",
+  instagramLink: "https://www.instagram.com/smartnutriplan_id/",
   jamOperasional: "Senin–Jumat, 09.00–17.00 WIB",
 } as const;
 

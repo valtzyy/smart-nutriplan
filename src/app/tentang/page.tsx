@@ -17,7 +17,7 @@ export default function TentangPage() {
       value: KONTAK.whatsapp,
       href: KONTAK.whatsappLink ? `https://wa.me/${KONTAK.whatsappLink}` : undefined,
     },
-    { Icon: AtSign, label: "Instagram", value: KONTAK.instagram, href: undefined },
+    { Icon: AtSign, label: "Instagram", value: KONTAK.instagram, href: KONTAK.instagramLink },
     { Icon: Clock, label: "Jam layanan", value: KONTAK.jamOperasional, href: undefined },
   ];
 
