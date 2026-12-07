@@ -135,3 +135,17 @@ PRD > ALGORITMA > DATABASE > DESIGN-SYSTEM.
     tiap pengguna).
 49. Fitur premium tetap **belum dibangun** (konsultasi, meal plan kondisi medis, rencana mingguan) — menunggu bukti minat
     dan ahli gizi.
+
+## Tampilan responsif laptop vs HP (7 Des 2026)
+
+50. **Aturan 8 CLAUDE.md diperbarui atas permintaan pengguna**: sebelumnya semua layar dibatasi 480px. Sekarang HP
+    (< 1024px) tetap seperti semula, sedangkan laptop (≥ 1024px, breakpoint Tailwind `lg`) punya tata letak sendiri.
+51. **Navigasi**: satu komponen `BottomNav` — bottom bar di HP, sidebar kiri 256px di laptop (logo, Beranda, Meal Plan,
+    Profil, Premium, Beri masukan, disclaimer). Halaman setelah login dibungkus `AppPage` (`width="wide"` maks 1024px
+    untuk dasbor; `width="narrow"` maks 672px untuk formulir). Halaman detail/formulir tanpa bottom bar di HP tetap punya
+    sidebar di laptop.
+52. **Tata letak laptop**: Beranda 2 kolom (target & makan berikutnya | biaya, ajakan, tips); Meal Plan kartu 2×2;
+    Detail menu 2 kolom (foto, ringkasan, gizi menempel/sticky | porsi, bahan, langkah); Profil 2 kolom; Premium 2 kolom
+    (penawaran | formulir minat); Welcome & Masuk/Daftar/Lupa/Reset/Cek email terbelah dengan `BrandPanel`; Onboarding
+    kartu di tengah ≤ 576px; Tentang/Privasi kolom bacaan ≤ 768px; Admin lebar ≤ 1152px dengan kartu metrik 4 kolom.
+53. Tablet (768–1023px) memakai tampilan HP (kolom 480px di tengah) — sesuai mobile-first; bisa diperlebar bila perlu.

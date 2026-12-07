@@ -39,7 +39,7 @@ export default async function MenuEditPage({ params }: PageProps<"/admin/menu/[i
     allergen_ids: m.menu_allergens.map((a) => a.allergen_id),
   };
   return (
-    <main className="flex flex-col gap-6 px-6 py-6">
+    <main className="flex flex-col gap-6 px-6 py-6 lg:mx-auto lg:w-full lg:max-w-2xl">
       <TopBar href="/admin/menu" title="Edit menu" />
       <MenuForm id={m.id} initial={initial} allergens={allergens} />
     </main>

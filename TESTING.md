@@ -165,3 +165,11 @@ sebelum menghitung metrik sungguhan; masukan uji ikut terhapus (cascade).
 - Tidak ada galat server / peringatan `[events]` ✅. Tes unit metrik minat premium (pengguna unik, % pengguna aktif 7 hari,
   fitur teratas dari minat terakhir) ✅ — total **98 tes lulus**.
 - ⏳ Cek di /admin: kartu "Revenue (uji minat)" dan daftar "Fitur premium paling diminati" (akun uji Budi: konsultasi, mingguan).
+
+## Tampilan responsif (7 Des 2026) — lokal, Supabase proyek ini
+- Laptop 1440×900: Welcome terbelah (hero kiri), Masuk dengan panel merek kiri, Beranda sidebar + 2 kolom, Meal Plan
+  kartu 2×2 (tinggi seragam), Detail menu 2 kolom (sidebar menandai Meal Plan aktif), Profil 2 kolom, Edit profil kolom
+  tengah, Tentang kolom bacaan ✅
+- HP 390×800: Beranda sama seperti sebelumnya, bottom nav tampil, sidebar tersembunyi (`display:none`), tidak ada
+  geser horizontal (scrollWidth = 390) ✅
+- Lint bersih, tes & build: lihat commit terkait.

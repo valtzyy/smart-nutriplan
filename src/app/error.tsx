@@ -6,8 +6,9 @@ import { PESAN_GALAT } from "@/lib/brand";
 
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <main className="flex flex-1 flex-col justify-center gap-6 px-6 py-10">
+    <main className="flex flex-1 flex-col justify-center gap-6 px-6 py-10 lg:items-center">
       <EmptyState
+        className="w-full lg:max-w-md"
         title={PESAN_GALAT}
         text="Periksa koneksi internetmu, lalu coba lagi."
         action={

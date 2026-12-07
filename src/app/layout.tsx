@@ -42,7 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id">
       <body className="min-h-dvh bg-bg">
-        <div className="mx-auto flex min-h-dvh w-full max-w-app flex-col bg-bg">{children}</div>
+        {/* HP: kolom tengah maks 480px. Laptop (≥ lg): lebar penuh; tiap halaman mengatur tata letaknya. */}
+        <div className="mx-auto flex min-h-dvh w-full max-w-app flex-col bg-bg lg:max-w-none">{children}</div>
       </body>
     </html>
   );

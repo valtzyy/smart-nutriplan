@@ -90,7 +90,7 @@ export default async function AdminPage() {
         <h1 className="text-h2-style text-text">Metrik traksi</h1>
         <p className="text-small text-text-muted">Per {formatTanggal(today)} (Asia/Jakarta)</p>
       </div>
-      <section className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kartu.map((k) => (
           <div key={k.label} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4">
             <span className="text-h2-style text-text">{k.value}</span>
@@ -105,7 +105,7 @@ export default async function AdminPage() {
             Rujukan dan NPS butuh migrasi <code>0003_feedback_referral.sql</code>. Jalankan di Supabase → SQL Editor.
           </p>
         )}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {aarrr.map((k) => (
             <div key={k.tahap} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-4">
               <span className="text-caption font-semibold uppercase text-primary-strong">{k.tahap}</span>

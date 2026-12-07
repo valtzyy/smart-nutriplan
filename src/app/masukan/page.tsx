@@ -1,4 +1,5 @@
 import { MasukanForm } from "@/components/MasukanForm";
+import { AppPage } from "@/components/ui/BottomNav";
 import { TopBar } from "@/components/ui/TopBar";
 import { requireUser } from "@/lib/auth";
 
@@ -7,7 +8,7 @@ export const metadata = { title: "Beri masukan — Smart NutriPlan" };
 export default async function MasukanPage() {
   await requireUser();
   return (
-    <main className="flex flex-1 flex-col gap-6 px-6 pt-6 pb-12">
+    <AppPage mobileNav={false} width="narrow">
       <TopBar href="/beranda" />
       <div className="flex flex-col gap-2">
         <h1 className="text-h2-style text-text">Bantu kami jadi lebih baik</h1>
@@ -16,6 +17,6 @@ export default async function MasukanPage() {
         </p>
       </div>
       <MasukanForm />
-    </main>
+    </AppPage>
   );
 }

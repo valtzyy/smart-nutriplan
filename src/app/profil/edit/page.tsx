@@ -1,4 +1,5 @@
 import { EditProfileForm } from "@/components/profile/EditProfileForm";
+import { AppPage } from "@/components/ui/BottomNav";
 import { TopBar } from "@/components/ui/TopBar";
 import { loadAllergens } from "@/lib/allergens";
 import { requireOnboarded } from "@/lib/auth";
@@ -10,7 +11,7 @@ export default async function EditProfilPage() {
   const { supabase, profile: p } = await requireOnboarded();
   const [allergens, ids] = await Promise.all([loadAllergens(supabase), loadAvoidAllergenIds(supabase, p.id)]);
   return (
-    <main className="flex flex-1 flex-col gap-6 px-6 pt-6 pb-10">
+    <AppPage mobileNav={false} width="narrow">
       <TopBar href="/profil" title="Edit profil" />
       <EditProfileForm
         allergens={allergens}
@@ -26,6 +27,6 @@ export default async function EditProfilPage() {
           anggaran_harian: p.anggaran_harian,
         }}
       />
-    </main>
+    </AppPage>
   );
 }

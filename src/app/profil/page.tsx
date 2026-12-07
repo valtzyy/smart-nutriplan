@@ -4,7 +4,7 @@ import { keluarAction } from "@/app/(auth)/actions";
 import { AjakTeman } from "@/components/profile/AjakTeman";
 import { HealthDataInfo } from "@/components/profile/HealthDataInfo";
 import { Avatar } from "@/components/ui/Avatar";
-import { BottomNav, BottomNavSpacer } from "@/components/ui/BottomNav";
+import { AppPage } from "@/components/ui/BottomNav";
 import { ButtonLink } from "@/components/ui/Button";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { loadAllergens, pilihAlergen } from "@/lib/allergens";
@@ -57,69 +57,71 @@ export default async function ProfilPage() {
   ];
 
   return (
-    <>
-      <main className="flex flex-1 flex-col gap-6 px-6 pt-6">
-        <h1 className="text-h2-style text-text">Profil</h1>
-        <section className="flex items-center gap-4">
-          <Avatar nama={p.nama || "?"} size="lg" />
-          <div className="flex min-w-0 flex-col">
-            <span className="text-h3-style text-text">{p.nama}</span>
-            <span className="truncate text-small text-text-muted">{user.email}</span>
-          </div>
-        </section>
-
-        <dl className="divide-y divide-border rounded-lg border border-border bg-surface">
-          {rows.map((r) => (
-            <div key={r.label} className="flex items-start justify-between gap-4 px-4 py-3">
-              <dt className="text-small text-text-muted">{r.label}</dt>
-              <dd className="text-right text-body font-semibold text-text">{r.value}</dd>
+    <AppPage>
+      <h1 className="text-h2-style text-text lg:text-h1-style">Profil</h1>
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-6">
+          <section className="flex items-center gap-4">
+            <Avatar nama={p.nama || "?"} size="lg" />
+            <div className="flex min-w-0 flex-col">
+              <span className="text-h3-style text-text">{p.nama}</span>
+              <span className="truncate text-small text-text-muted">{user.email}</span>
             </div>
-          ))}
-        </dl>
-        {kalori.kenaBatasBawah && (
-          <p className="text-caption text-text-muted">
-            Target kalorimu memakai batas aman minimum supaya asupan tetap cukup.
-          </p>
-        )}
+          </section>
 
-        <ButtonLink href="/profil/edit">
-          <Pencil size={18} aria-hidden />
-          Edit profil
-        </ButtonLink>
-
-        {p.kode_rujukan && <AjakTeman url={`${site}/?ref=${p.kode_rujukan}`} kode={p.kode_rujukan} />}
-
-        <nav aria-label="Lainnya" className="divide-y divide-border rounded-lg border border-border bg-surface">
-          {TAUTAN.map(({ href, label, Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex min-h-13 items-center gap-3 px-4 text-body text-text transition-colors active:bg-primary-soft/70"
-            >
-              <Icon size={20} aria-hidden className="text-primary-strong" />
-              <span className="flex-1">{label}</span>
-              <ChevronRight size={18} aria-hidden className="text-text-muted" />
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex flex-col gap-3">
-          <form action={keluarAction}>
-            <SubmitButton variant="secondary">
-              <LogOut size={18} aria-hidden />
-              Keluar
-            </SubmitButton>
-          </form>
-          {p.role === "admin" && (
-            <Link href="/admin" className="mx-auto min-h-11 py-3 text-small font-semibold text-primary-strong">
-              Buka halaman admin
-            </Link>
+          <dl className="divide-y divide-border rounded-lg border border-border bg-surface">
+            {rows.map((r) => (
+              <div key={r.label} className="flex items-start justify-between gap-4 px-4 py-3">
+                <dt className="text-small text-text-muted">{r.label}</dt>
+                <dd className="text-right text-body font-semibold text-text">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {kalori.kenaBatasBawah && (
+            <p className="text-caption text-text-muted">
+              Target kalorimu memakai batas aman minimum supaya asupan tetap cukup.
+            </p>
           )}
-          <HealthDataInfo />
+
+          <ButtonLink href="/profil/edit">
+            <Pencil size={18} aria-hidden />
+            Edit profil
+          </ButtonLink>
         </div>
-        <BottomNavSpacer />
-      </main>
-      <BottomNav />
-    </>
+
+        <div className="flex flex-col gap-6">
+          {p.kode_rujukan && <AjakTeman url={`${site}/?ref=${p.kode_rujukan}`} kode={p.kode_rujukan} />}
+
+          <nav aria-label="Lainnya" className="divide-y divide-border rounded-lg border border-border bg-surface">
+            {TAUTAN.map(({ href, label, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex min-h-13 items-center gap-3 px-4 text-body text-text transition-colors active:bg-primary-soft/70"
+              >
+                <Icon size={20} aria-hidden className="text-primary-strong" />
+                <span className="flex-1">{label}</span>
+                <ChevronRight size={18} aria-hidden className="text-text-muted" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-3">
+            <form action={keluarAction}>
+              <SubmitButton variant="secondary">
+                <LogOut size={18} aria-hidden />
+                Keluar
+              </SubmitButton>
+            </form>
+            {p.role === "admin" && (
+              <Link href="/admin" className="mx-auto min-h-11 py-3 text-small font-semibold text-primary-strong">
+                Buka halaman admin
+              </Link>
+            )}
+            <HealthDataInfo />
+          </div>
+        </div>
+      </div>
+    </AppPage>
   );
 }

@@ -1,7 +1,7 @@
 import { RegenerateButton, SwapButton } from "@/components/plan/PlanControls";
 import { AllSlotsEmpty, SlotEmpty } from "@/components/plan/SlotEmpty";
 import { Badge } from "@/components/ui/Badge";
-import { BottomNav, BottomNavSpacer } from "@/components/ui/BottomNav";
+import { AppPage } from "@/components/ui/BottomNav";
 import { MealCard } from "@/components/ui/MealCard";
 import { requireOnboarded } from "@/lib/auth";
 import { formatTanggal } from "@/lib/date";
@@ -21,13 +21,13 @@ export default async function MealPlanPage() {
   const alergen = view.userAllergens.map((a) => a.nama.toLowerCase());
 
   return (
-    <>
-      <main className="flex flex-1 flex-col gap-5 px-6 pt-6">
+    <AppPage className="gap-5">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <header className="flex flex-col gap-1">
-          <h1 className="text-h2-style text-text">Meal plan hari ini</h1>
+          <h1 className="text-h2-style text-text lg:text-h1-style">Meal plan hari ini</h1>
           <span className="text-small text-text-muted">{formatTanggal(view.tanggal)}</span>
         </header>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 lg:justify-end">
           <Badge>Target {formatAngka(view.plan.target_kalori)} kkal</Badge>
           <Badge variant="accent">Total {formatAngka(view.totals.kalori)} kkal</Badge>
           {!view.allEmpty && (
@@ -37,40 +37,46 @@ export default async function MealPlanPage() {
             </Badge>
           )}
         </div>
+      </div>
 
-        {view.allEmpty ? (
-          <AllSlotsEmpty />
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {view.items.map(({ item, menu, porsiRingkas, canSwap }) => (
-              <li key={item.slot}>
-                {menu ? (
-                  <MealCard
-                    href={`/menu/${menu.slug}?item=${item.id}`}
-                    slotLabel={SLOT_LABEL[item.slot]}
-                    nama={menu.nama}
-                    porsi={porsiRingkas}
-                    kalori={item.kalori}
-                    fotoUrl={menu.foto_url}
-                    labelSelisih={item.label_selisih}
-                    swap={<SwapButton slot={item.slot} enabled={canSwap} slotLabel={SLOT_LABEL[item.slot]} />}
-                  />
-                ) : (
-                  <SlotEmpty slot={item.slot} />
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+      {view.allEmpty ? (
+        <AllSlotsEmpty />
+      ) : (
+        <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4 lg:[&>li>*]:h-full">
+          {view.items.map(({ item, menu, porsiRingkas, canSwap }) => (
+            <li key={item.slot}>
+              {menu ? (
+                <MealCard
+                  href={`/menu/${menu.slug}?item=${item.id}`}
+                  slotLabel={SLOT_LABEL[item.slot]}
+                  nama={menu.nama}
+                  porsi={porsiRingkas}
+                  kalori={item.kalori}
+                  fotoUrl={menu.foto_url}
+                  labelSelisih={item.label_selisih}
+                  swap={<SwapButton slot={item.slot} enabled={canSwap} slotLabel={SLOT_LABEL[item.slot]} />}
+                />
+              ) : (
+                <SlotEmpty slot={item.slot} />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
         {alergen.length > 0 && !view.allEmpty && (
-          <p className="text-small text-text-muted">Semua menu bebas {gabungDaftar(alergen)}, sesuai preferensimu.</p>
+          <p className="text-small text-text-muted lg:pt-3">
+            Semua menu bebas {gabungDaftar(alergen)}, sesuai preferensimu.
+          </p>
         )}
 
-        {!view.allEmpty && <RegenerateButton sisa={sisa} />}
-        <BottomNavSpacer />
-      </main>
-      <BottomNav />
-    </>
+        {!view.allEmpty && (
+          <div className="lg:ml-auto lg:w-80">
+            <RegenerateButton sisa={sisa} />
+          </div>
+        )}
+      </div>
+    </AppPage>
   );
 }

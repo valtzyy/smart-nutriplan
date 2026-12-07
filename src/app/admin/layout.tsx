@@ -6,7 +6,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await requireAdmin();
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center gap-3 border-b border-border bg-surface px-6 py-3">
+      <header className="flex items-center gap-3 border-b border-border bg-surface px-6 py-3 lg:px-10">
         <Image src="/brand/logo-icon.png" alt="" width={32} height={32} />
         <span className="text-h3-style text-text">Admin</span>
         <nav className="ml-auto flex flex-wrap justify-end gap-1 text-small font-semibold">
@@ -24,7 +24,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           </Link>
         </nav>
       </header>
-      {children}
+      <div className="mx-auto w-full lg:max-w-6xl lg:px-4">{children}</div>
     </div>
   );
 }

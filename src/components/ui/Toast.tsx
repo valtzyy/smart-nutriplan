@@ -17,7 +17,7 @@ export function Toast({ message, trigger }: { message: string | null | undefined
 
   if (!message || hiddenFor === trigger) return null;
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-app justify-center px-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-app justify-center px-6 lg:bottom-8 lg:max-w-none lg:pl-64">
       <div role="status" aria-live="polite" className="animate-toast-in rounded-md bg-text px-4 py-3 text-small text-on-primary">
         {message}
       </div>

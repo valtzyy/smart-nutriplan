@@ -79,7 +79,7 @@ export default async function AdminMasukanPage() {
       </div>
 
       {rows.length === 0 && <p className="text-body text-text-muted">Belum ada masukan.</p>}
-      <ul className="flex flex-col gap-3">
+      <ul className="grid gap-3 lg:grid-cols-2">
         {rows.map((r) => (
           <li key={r.id} className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4">
             <div className="flex items-center justify-between gap-2">

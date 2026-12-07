@@ -48,7 +48,9 @@ public/brand/             # logo-horizontal.png, logo-icon.png
 6. Keamanan: andalkan Row Level Security dari migrasi. Jangan pernah memakai service role key di kode yang
    berjalan di browser. Data BB, TB, dan alergi adalah data sensitif.
 7. "Hari ini" dan jam selalu dihitung di zona `Asia/Jakarta`, bukan zona server.
-8. Mobile-first: lebar konten maksimum 480px, di layar lebar ditampilkan di tengah dengan latar `bg`.
+8. Responsif, mobile-first: di HP (< 1024px) lebar konten maksimum 480px di tengah dengan latar `bg` dan bottom nav;
+   di laptop (≥ 1024px, breakpoint `lg`) navigasi menjadi sidebar kiri (`AppPage`/`BottomNav`), halaman utama memakai
+   tata letak 2 kolom, formulir di kolom tengah ≤ 672px, Welcome & halaman masuk/daftar memakai panel merek di kiri.
 9. Warna, radius, spacing, dan tipografi hanya dari token di `docs/04-DESIGN-SYSTEM.md`
    (daftarkan sebagai tema Tailwind). Tidak ada hex lepas di komponen.
 10. Aplikasi harus bisa `npm run build` TANPA variabel lingkungan Supabase (halaman yang butuh data
